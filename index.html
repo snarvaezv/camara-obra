@@ -3834,11 +3834,7 @@ async function respaldoCompleto() {
   const f = new File([JSON.stringify(copia, null, 1)], nombre, { type: "application/json" });
   if (navigator.canShare && navigator.canShare({ files: [f] })) {
     try { await navigator.share({ files: [f] }); marcarRespaldados(); aviso("Respaldo listo. Guárdalo en Archivos, el PC o el correo."); }
-    catch (e) {
-      if (e.name === "AbortError") return;
-      if (tanda.length > TANDA) { deATanda = true; pintarBandeja(); aviso(`El iPhone no pudo con las ${tanda.length} fotos juntas. Toca «Guardar» otra vez: irán de a ${TANDA}.`, 8000); }
-      else aviso("No se pudo compartir: " + e.message, 6000);
-    }
+    catch (e) { if (e.name !== "AbortError") aviso("No se pudo compartir: " + e.message, 6000); }
   } else {
     const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
     marcarRespaldados(); aviso("Respaldo descargado.");
